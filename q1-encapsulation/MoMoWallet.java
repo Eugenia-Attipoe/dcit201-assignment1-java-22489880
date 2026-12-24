@@ -55,5 +55,17 @@ if (!withdraw(amount, pin)) {
 to.deposit(amount);
 return true;
 }
+public String getOwnerName() {
+  return ownerName;
+}
+public String getPhoneNumber() {
+  return phoneNumber;
+}
+public double getBalance() {
+  return balance;
+}
+public int getTransactionCount() {
+  return transactionCount;
+}
 }
 
