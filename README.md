@@ -103,5 +103,40 @@ Run-time polymorphism: the subclasses override getRole() and calculatePay(), and
 
 Each employee prints the correct role even though the array type is Employee[] because Java chooses the method from the actual object while the program runs, not from the array type.
 
+## Question 4: Abstraction
+
+### How to run
+```
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+```
+SMS to 0241234567: Lectures start on Monday. (GHS 0.05)
+Email to ama@st.ug.edu.gh: Your timetable is now availabl... (GHS 0.00)
+Push to tok_abc12345: Quiz tomorrow at 9am. (GHS 0.00)
+FAILED: invalid Email recipient kofi.example.com
+SMS to 0209876543: Please register your courses. ... (GHS 0.10)
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-11 08:00
+Email to ama@st.ug.edu.gh scheduled for 2027-01-11 08:00
+SMS to 0209876543 scheduled for 2027-01-11 08:00
+```
+
+### Compiler error
+```
+q4-abstraction\NotificationTest.java:5: error: Notification is abstract; cannot be instantiated
+    Notification n = new Notification("a", "b");
+                     ^
+1 error
+```
+
+### Answers
+Notification is abstract, so it cannot be instantiated: some of its methods have no body.
+
+Notification is an abstract class because all notification types share fields, a constructor and the send() method. Schedulable is an interface because it only describes an ability that SMS and email have and push does not.
+
 ## AI statement
-I used Claude, an AI tool, to help with this assignment. It gave me code, including changePin, toString and WalletTest, helped me fix errors, guided me through Git, and drafted README text.
+I used Claude, an AI tool, for this assignment. It wrote much of the code in Question 1 and the code for Questions 2 to 4, including the tests. It also drafted the README answers, helped me fix errors and guided me through Git.
