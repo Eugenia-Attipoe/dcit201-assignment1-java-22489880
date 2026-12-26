@@ -72,5 +72,36 @@ q2-inheritance\Taxi.java:23: error: getRegistrationNumber() in Taxi cannot overr
 
 The method is declared final in Vehicle, so Taxi can use it but cannot override it.
 
+## Question 3: Polymorphism
+
+### How to run
+```
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+```
+S001 | Akua Sarpong | Salaried | GHS 4500.00
+S002 | Kwame Asante | Hourly | GHS 4375.00
+S003 | Efua Quaye | Commission | GHS 3500.00
+S004 | Yaw Darko | Intern | GHS 1200.00
+Total payroll: GHS 13575.00
+Default bonus: GHS 450.00
+15% bonus: GHS 675.00
+Akua Sarpong is on a fixed amount
+Kwame Asante worked 170.0 hours
+Efua Quaye sold GHS 30000.00
+Yaw Darko is on a fixed amount
+```
+
+### Answers
+Compile-time polymorphism: the two calculateBonus methods are overloaded, and the compiler chooses one based on the arguments.
+
+Run-time polymorphism: the subclasses override getRole() and calculatePay(), and toString() and totalPayroll() call them.
+
+Each employee prints the correct role even though the array type is Employee[] because Java chooses the method from the actual object while the program runs, not from the array type.
+
 ## AI statement
 I used Claude, an AI tool, to help with this assignment. It gave me code, including changePin, toString and WalletTest, helped me fix errors, guided me through Git, and drafted README text.
